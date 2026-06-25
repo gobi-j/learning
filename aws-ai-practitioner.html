@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS AI Practitioner — Complete Revision Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --aws-orange: #FF9900;
+    --aws-dark: #0a0e1a;
+    --aws-navy: #131f3e;
+    --aws-blue: #1a3a6b;
+    --aws-mid: #1e4db7;
+    --text-primary: #e8ecf4;
+    --text-muted: #8896b3;
+    --border: rgba(255,153,0,0.2);
+    --card-bg: rgba(19,31,62,0.7);
+    --success: #00d68f;
+    --danger: #ff4c4c;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--aws-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0a0e1a 0%, #131f3e 50%, #1a2a50 100%);
+    border-bottom: 2px solid var(--aws-orange);
+    padding: 24px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .logo-badge {
+    background: var(--aws-orange);
+    color: #000;
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  header h1 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    flex: 1;
+  }
+
+  header h1 span { color: var(--aws-orange); }
+
+  .score-badge {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--aws-orange);
+    background: rgba(255,153,0,0.1);
+    border: 1px solid var(--aws-orange);
+    padding: 6px 14px;
+    border-radius: 4px;
+  }
+
+  /* ── NAV TABS ── */
+  .tab-nav {
+    background: var(--aws-navy);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    overflow-x: auto;
+    padding: 0 16px;
+    gap: 4px;
+    scrollbar-width: none;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 14px 18px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { color: var(--text-primary); }
+  .tab-btn.active {
+    color: var(--aws-orange);
+    border-bottom-color: var(--aws-orange);
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main { max-width: 1100px; margin: 0 auto; padding: 32px 20px; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    margin-bottom: 28px;
+  }
+  .section-header .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--aws-orange);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .section-header p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  /* ── CARDS ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(255,153,0,0.5); }
+
+  .card-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  .card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--aws-orange);
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: rgba(255,153,0,0.1);
+    color: var(--aws-orange);
+    border: 1px solid rgba(255,153,0,0.3);
+  }
+
+  .tag.blue {
+    background: rgba(30,77,183,0.2);
+    color: #7eb3ff;
+    border-color: rgba(30,77,183,0.4);
+  }
+
+  .tag.green {
+    background: rgba(0,214,143,0.1);
+    color: var(--success);
+    border-color: rgba(0,214,143,0.3);
+  }
+
+  /* ── ACCORDION ── */
+  .accordion { margin-bottom: 8px; }
+
+  .acc-header {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.2s;
+    user-select: none;
+  }
+  .acc-header:hover { background: rgba(30,77,183,0.15); }
+  .acc-header.open {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-color: var(--aws-orange);
+  }
+
+  .acc-header h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .acc-arrow {
+    color: var(--aws-orange);
+    font-size: 18px;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .acc-header.open .acc-arrow { transform: rotate(180deg); }
+
+  .acc-body {
+    display: none;
+    background: rgba(10,14,26,0.6);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    padding: 16px 20px;
+  }
+  .acc-body.open { display: block; }
+
+  .acc-body ul {
+    list-style: none;
+    padding: 0;
+  }
+  .acc-body ul li {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    padding-left: 14px;
+    position: relative;
+  }
+  .acc-body ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--aws-orange);
+    font-weight: 700;
+  }
+  .acc-body ul li strong { color: var(--text-primary); }
+  .acc-body p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  /* ── SERVICE TABLE ── */
+  .service-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+  .service-table th {
+    background: rgba(255,153,0,0.15);
+    color: var(--aws-orange);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--aws-orange);
+  }
+  .service-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: var(--text-muted);
+    vertical-align: top;
+  }
+  .service-table td:first-child {
+    color: var(--text-primary);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .service-table tr:hover td { background: rgba(255,153,0,0.04); }
+
+  /* ── QUIZ ── */
+  .quiz-container { max-width: 700px; }
+
+  .quiz-progress {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--aws-orange);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  .question-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .question-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--aws-orange);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+
+  .question-text {
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 20px;
+    line-height: 1.7;
+  }
+
+  .option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px 16px;
+    background: rgba(10,14,26,0.6);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-family: var(--sans);
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--aws-orange);
+    color: var(--text-primary);
+    background: rgba(255,153,0,0.05);
+  }
+  .option-btn.correct {
+    background: rgba(0,214,143,0.1);
+    border-color: var(--success);
+    color: var(--success);
+  }
+  .option-btn.wrong {
+    background: rgba(255,76,76,0.1);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+  .option-btn:disabled { cursor: default; }
+
+  .explanation {
+    margin-top: 16px;
+    padding: 14px;
+    background: rgba(30,77,183,0.1);
+    border-left: 3px solid var(--aws-mid);
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    display: none;
+  }
+  .explanation.show { display: block; }
+  .explanation strong { color: var(--text-primary); }
+
+  .quiz-nav {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 16px;
+  }
+
+  .btn {
+    padding: 10px 22px;
+    border-radius: 5px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--aws-orange);
+    color: #000;
+  }
+  .btn-primary:hover { background: #ffad33; }
+  .btn-primary:disabled { opacity: 0.4; cursor: default; }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .btn-outline:hover { border-color: var(--aws-orange); color: var(--aws-orange); }
+
+  .quiz-score {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .quiz-score .score-num {
+    font-family: var(--mono);
+    font-size: 72px;
+    font-weight: 600;
+    color: var(--aws-orange);
+    line-height: 1;
+  }
+  .quiz-score .score-label {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin: 8px 0 24px;
+  }
+
+  /* ── CHEATSHEET ── */
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .cheat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .cheat-header {
+    background: rgba(255,153,0,0.12);
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--aws-orange);
+    letter-spacing: 0.5px;
+    font-family: var(--mono);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cheat-body {
+    padding: 12px 16px;
+  }
+
+  .cheat-body dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 10px;
+  }
+
+  .cheat-body dt {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--aws-orange);
+    padding-top: 2px;
+  }
+
+  .cheat-body dd {
+    font-size: 12px;
+    color: var(--text-muted);
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+
+  /* ── HIGHLIGHTS ── */
+  .highlight-box {
+    background: rgba(255,153,0,0.06);
+    border: 1px solid rgba(255,153,0,0.3);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 16px 0;
+  }
+
+  .highlight-box .hb-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--aws-orange);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .highlight-box p, .highlight-box li {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .highlight-box strong { color: var(--text-primary); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--aws-dark); }
+  ::-webkit-scrollbar-thumb { background: var(--aws-blue); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-badge">AWS CERTIFIED</div>
+  <h1>AI Practitioner <span>AIF-C01</span> — Complete Revision</h1>
+  <div class="score-badge" id="quizScoreBadge">Quiz: 0 / 0</div>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('overview')">📋 Overview</button>
+  <button class="tab-btn" onclick="showTab('ai-ml')">🧠 AI / ML / DL</button>
+  <button class="tab-btn" onclick="showTab('ai-services')">🤖 AI Services</button>
+  <button class="tab-btn" onclick="showTab('bedrock')">💎 Bedrock & GenAI</button>
+  <button class="tab-btn" onclick="showTab('sagemaker')">🔬 SageMaker</button>
+  <button class="tab-btn" onclick="showTab('security')">🔒 Security</button>
+  <button class="tab-btn" onclick="showTab('governance')">⚖️ Governance</button>
+  <button class="tab-btn" onclick="showTab('cheatsheet')">📄 Cheat Sheet</button>
+  <button class="tab-btn" onclick="showTab('quiz')">🎯 Quiz</button>
+</nav>
+
+<div class="main">
+
+<!-- ════════════════════════ OVERVIEW ════════════════════════ -->
+<div id="overview" class="section active">
+  <div class="section-header">
+    <div class="eyebrow">Exam Blueprint</div>
+    <h2>AWS Certified AI Practitioner (AIF-C01)</h2>
+    <p>65 questions · 90 minutes · 700/1000 passing score (you're aiming for 1000)</p>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>Domain 1 — Fundamentals of AI & ML</h3>
+      <p>Core concepts of AI, ML, deep learning; types of ML; data concepts; training vs inference; evaluation metrics.</p>
+      <div class="tag-list"><span class="tag">~20%</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤖</div>
+      <h3>Domain 2 — Fundamentals of Generative AI</h3>
+      <p>Foundation models, LLMs, prompt engineering, RAG, tokens, embeddings, hallucinations, fine-tuning.</p>
+      <div class="tag-list"><span class="tag">~24%</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛠️</div>
+      <h3>Domain 3 — Applications of Foundation Models</h3>
+      <p>AWS Bedrock, model selection, inference parameters, agents, knowledge bases, guardrails.</p>
+      <div class="tag-list"><span class="tag">~28%</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔒</div>
+      <h3>Domain 4 — Responsible AI</h3>
+      <p>Bias, fairness, transparency, explainability, human oversight, model cards, data governance.</p>
+      <div class="tag-list"><span class="tag">~14%</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚖️</div>
+      <h3>Domain 5 — Security, Compliance & Governance</h3>
+      <p>IAM, encryption, VPC, data privacy, regulatory compliance, AWS Artifact, AWS Config.</p>
+      <div class="tag-list"><span class="tag">~14%</span></div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <div class="hb-title">⚡ Must-Know for Exam Day</div>
+    <ul style="list-style:none;padding:0;">
+      <li style="font-size:13px;color:var(--text-muted);padding:3px 0 3px 14px;position:relative;"><span style="position:absolute;left:0;color:var(--aws-orange)">›</span> <strong>Amazon Bedrock</strong> = fully managed foundation model access (Claude, Titan, Llama, etc.)</li>
+      <li style="font-size:13px;color:var(--text-muted);padding:3px 0 3px 14px;position:relative;"><span style="position:absolute;left:0;color:var(--aws-orange)">›</span> <strong>SageMaker</strong> = build/train/deploy custom ML models</li>
+      <li style="font-size:13px;color:var(--text-muted);padding:3px 0 3px 14px;position:relative;"><span style="position:absolute;left:0;color:var(--aws-orange)">›</span> <strong>Rekognition</strong> = image & video analysis; <strong>Comprehend</strong> = NLP; <strong>Transcribe</strong> = speech-to-text</li>
+      <li style="font-size:13px;color:var(--text-muted);padding:3px 0 3px 14px;position:relative;"><span style="position:absolute;left:0;color:var(--aws-orange)">›</span> <strong>RAG</strong> (Retrieval-Augmented Generation) reduces hallucinations by grounding LLM in your data</li>
+      <li style="font-size:13px;color:var(--text-muted);padding:3px 0 3px 14px;position:relative;"><span style="position:absolute;left:0;color:var(--aws-orange)">›</span> <strong>Responsible AI:</strong> bias mitigation, transparency, explainability — know SageMaker Clarify & Model Cards</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════ AI / ML / DL ════════════════════════ -->
+<div id="ai-ml" class="section">
+  <div class="section-header">
+    <div class="eyebrow">Domain 1</div>
+    <h2>AI, Machine Learning & Deep Learning</h2>
+    <p>Core concepts every practitioner must know cold.</p>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🤖 The AI Hierarchy: AI → ML → DL → GenAI</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>AI (Artificial Intelligence):</strong> Machines simulating human intelligence. Broad umbrella.</li>
+        <li><strong>ML (Machine Learning):</strong> Subset of AI — systems learn from data without explicit programming. Algorithms find patterns.</li>
+        <li><strong>DL (Deep Learning):</strong> Subset of ML — uses neural networks with many layers (deep = many layers). Great for images, audio, NLP.</li>
+        <li><strong>GenAI (Generative AI):</strong> Subset of DL — models that <em>generate</em> new content (text, images, code). Powered by Foundation Models (FMs).</li>
+        <li><strong>Foundation Model (FM):</strong> A large pre-trained model (billions of parameters) adaptable to many tasks — e.g., Claude, GPT, Titan.</li>
+        <li><strong>LLM (Large Language Model):</strong> A type of FM specifically trained on text for language tasks.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>📚 Types of Machine Learning</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Supervised Learning:</strong> Labeled training data. Learns mapping input→output. Used for classification (spam detection) and regression (house price).</li>
+        <li><strong>Unsupervised Learning:</strong> No labels. Finds hidden patterns. Clustering (K-Means), dimensionality reduction (PCA), anomaly detection.</li>
+        <li><strong>Semi-supervised:</strong> Small labeled + large unlabeled data. Cost-effective.</li>
+        <li><strong>Self-supervised:</strong> Model creates its own labels from data (used in LLMs — next token prediction).</li>
+        <li><strong>Reinforcement Learning (RL):</strong> Agent learns via reward/penalty from environment. Used in RLHF (fine-tuning LLMs with human feedback).</li>
+        <li><strong>Transfer Learning:</strong> Take a pre-trained model, fine-tune on new task. Foundation of modern AI.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🧮 ML Algorithms — Key Ones to Know</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <table class="service-table">
+        <thead><tr><th>Algorithm</th><th>Type</th><th>Use Case</th></tr></thead>
+        <tbody>
+          <tr><td>Linear Regression</td><td>Supervised</td><td>Predict continuous values (price, temperature)</td></tr>
+          <tr><td>Logistic Regression</td><td>Supervised</td><td>Binary classification (spam / not spam)</td></tr>
+          <tr><td>Decision Trees</td><td>Supervised</td><td>Interpretable classification/regression</td></tr>
+          <tr><td>Random Forest</td><td>Supervised</td><td>Ensemble of trees, reduces overfitting</td></tr>
+          <tr><td>XGBoost</td><td>Supervised</td><td>High-performance gradient boosting (AWS built-in)</td></tr>
+          <tr><td>K-Means</td><td>Unsupervised</td><td>Clustering customers, documents</td></tr>
+          <tr><td>Neural Networks / DL</td><td>Supervised/Unsupervised</td><td>Images, speech, NLP</td></tr>
+          <tr><td>CNN</td><td>DL</td><td>Convolutional Neural Net → Image classification</td></tr>
+          <tr><td>RNN / LSTM</td><td>DL</td><td>Sequential data: time series, text (older approach)</td></tr>
+          <tr><td>Transformer</td><td>DL</td><td>Modern NLP: self-attention mechanism. Basis of all LLMs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>📏 Model Evaluation Metrics</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Accuracy:</strong> (TP+TN)/Total — overall correct. Misleading when classes are imbalanced.</li>
+        <li><strong>Precision:</strong> TP/(TP+FP) — of predicted positives, how many are truly positive. "Don't cry wolf."</li>
+        <li><strong>Recall (Sensitivity):</strong> TP/(TP+FN) — of actual positives, how many did we catch. Important for cancer detection.</li>
+        <li><strong>F1 Score:</strong> Harmonic mean of Precision & Recall. Use when you need balance.</li>
+        <li><strong>ROC-AUC:</strong> Area under the ROC curve. Higher = better model discrimination.</li>
+        <li><strong>RMSE / MAE:</strong> For regression — how far predictions are from actual values.</li>
+        <li><strong>BLEU Score:</strong> For NLP generation — compares generated text to reference text (machine translation).</li>
+        <li><strong>Perplexity:</strong> Measures how well an LLM predicts text — lower = better language model.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>⚠️ Bias, Variance, Overfitting, Underfitting</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Overfitting:</strong> Model memorizes training data, fails on new data. High variance. Fix: regularization, more data, simpler model, dropout.</li>
+        <li><strong>Underfitting:</strong> Model too simple to capture patterns. High bias. Fix: more complex model, more features, more training.</li>
+        <li><strong>Bias-Variance Tradeoff:</strong> Reducing one often increases the other.</li>
+        <li><strong>Training set:</strong> Model learns from this.</li>
+        <li><strong>Validation set:</strong> Tune hyperparameters, prevent overfitting.</li>
+        <li><strong>Test set:</strong> Final unbiased evaluation.</li>
+        <li><strong>Cross-validation:</strong> Repeatedly split data to get robust evaluation (K-fold).</li>
+        <li><strong>Regularization (L1/L2):</strong> Penalizes large weights to reduce overfitting.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🔢 Data Concepts for ML</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Feature engineering:</strong> Creating/transforming input variables to improve model performance.</li>
+        <li><strong>Feature selection:</strong> Picking the most relevant features to reduce noise and complexity.</li>
+        <li><strong>Data augmentation:</strong> Artificially expanding training data (flip, rotate images).</li>
+        <li><strong>Normalization/Standardization:</strong> Scale features to similar ranges so no feature dominates.</li>
+        <li><strong>Imputation:</strong> Fill in missing values (mean, median, forward-fill).</li>
+        <li><strong>One-hot encoding:</strong> Convert categorical variables to binary columns.</li>
+        <li><strong>Train/val/test split:</strong> Typically 70/15/15 or 80/10/10.</li>
+        <li><strong>Data labeling in AWS:</strong> Use <strong>Amazon SageMaker Ground Truth</strong> — human labelers + active learning.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>💡 Generative AI Core Concepts</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Token:</strong> Smallest unit of text an LLM processes (~4 chars or 0.75 words in English). Context window = max tokens.</li>
+        <li><strong>Embeddings:</strong> Numerical vector representation of text/images that captures semantic meaning. Similar things = similar vectors.</li>
+        <li><strong>Vector Database:</strong> Stores embeddings for similarity search. Used in RAG. AWS: <strong>OpenSearch Serverless</strong>, <strong>Aurora pgvector</strong>, <strong>Knowledge Bases for Bedrock</strong>.</li>
+        <li><strong>Prompt:</strong> Input text sent to an LLM. Prompt engineering = crafting prompts to get better outputs.</li>
+        <li><strong>Hallucination:</strong> LLM generates confident but false information. Mitigate with RAG, grounding, guardrails.</li>
+        <li><strong>Temperature:</strong> Controls randomness. 0 = deterministic, 1 = creative/random.</li>
+        <li><strong>Top-P / Top-K:</strong> Controls diversity of token sampling.</li>
+        <li><strong>Context window:</strong> Max input+output tokens the model can handle at once.</li>
+        <li><strong>Fine-tuning:</strong> Further train a pre-trained FM on your specific data/task.</li>
+        <li><strong>RAG (Retrieval-Augmented Generation):</strong> Fetch relevant docs from knowledge base → inject into prompt → grounded response.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ AI SERVICES ════════════════════════ -->
+<div id="ai-services" class="section">
+  <div class="section-header">
+    <div class="eyebrow">AWS Managed AI Services</div>
+    <h2>Pre-Built AI Services (No ML Expertise Needed)</h2>
+    <p>API-based services. Know each one's purpose, use cases, and sub-services cold.</p>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>👁️ Amazon Rekognition — Vision AI</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Object & Scene Detection:</strong> Identify objects, scenes, activities in images/videos.</li>
+        <li><strong>Facial Analysis:</strong> Detect faces, analyze attributes (emotions, age range, glasses, smile). NOT PII recognition.</li>
+        <li><strong>Face Comparison:</strong> Compare a face against another face or a collection.</li>
+        <li><strong>Celebrity Recognition:</strong> Identify public figures in images.</li>
+        <li><strong>Text in Image (OCR):</strong> Extract text from images (signs, documents).</li>
+        <li><strong>Content Moderation:</strong> Detect unsafe/inappropriate images/videos. Use for UGC platforms.</li>
+        <li><strong>Video Analysis:</strong> Analyze stored (S3) or streaming (Kinesis Video Streams) video.</li>
+        <li><strong>Custom Labels:</strong> Train custom image classifiers with your own images — no ML expertise needed.</li>
+        <li><strong>PPE Detection:</strong> Detect personal protective equipment (hard hats, masks) in workplace images.</li>
+      </ul>
+      <div class="highlight-box" style="margin-top:12px;">
+        <div class="hb-title">Exam Tip</div>
+        <p>If a question involves <strong>images or video analysis without training a model</strong>, answer is Rekognition. For custom image classification with a few images → <strong>Rekognition Custom Labels</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>📝 Amazon Comprehend — NLP</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Sentiment Analysis:</strong> Positive / Negative / Neutral / Mixed. Great for product reviews, social media.</li>
+        <li><strong>Entity Recognition (NER):</strong> Extract people, organizations, locations, dates, events from text.</li>
+        <li><strong>Key Phrase Extraction:</strong> Identify important phrases.</li>
+        <li><strong>Language Detection:</strong> Detect the language of text (100+ languages).</li>
+        <li><strong>PII Detection & Redaction:</strong> Find/mask Personally Identifiable Information (names, SSN, credit cards) in text.</li>
+        <li><strong>Topic Modeling:</strong> Group documents into topics (LDA-based).</li>
+        <li><strong>Custom Classification:</strong> Train custom text classifiers on your own categories.</li>
+        <li><strong>Custom Entity Recognition:</strong> Teach Comprehend to find domain-specific entities (e.g., drug names).</li>
+        <li><strong>Targeted Sentiment:</strong> Sentiment toward specific entities in text ("The camera is great but battery is terrible").</li>
+        <li><strong>Syntax Analysis:</strong> Parts of speech (nouns, verbs, etc.).</li>
+      </ul>
+      <div class="highlight-box" style="margin-top:12px;">
+        <div class="hb-title">⚕️ Amazon Comprehend Medical</div>
+        <p>Specialized version for <strong>clinical text</strong>. Extracts: medical conditions, medications, dosages, procedures, anatomy. Detects <strong>PHI (Protected Health Information)</strong>. Identifies relationships (e.g., "Ibuprofen" TREATS "headache"). Used by healthcare providers for clinical notes.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🎙️ Amazon Transcribe — Speech to Text</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Automatic Speech Recognition (ASR):</strong> Converts audio to text. Supports batch and streaming.</li>
+        <li><strong>Speaker Diarization:</strong> Who said what — identifies different speakers.</li>
+        <li><strong>Custom Vocabulary:</strong> Add domain-specific words (medical terms, product names).</li>
+        <li><strong>Custom Language Model:</strong> Fine-tune on domain-specific text for better accuracy.</li>
+        <li><strong>PII Redaction:</strong> Automatically redact sensitive info from transcripts.</li>
+        <li><strong>Automatic Language Identification:</strong> Detects spoken language.</li>
+        <li><strong>Call Analytics:</strong> Sub-service for contact centers — sentiment, talk speed, interruptions, silence.</li>
+        <li><strong>Transcribe Medical:</strong> Optimized for medical terminology, clinical conversations, dictation.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🔊 Amazon Polly — Text to Speech</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li>Converts text to lifelike speech using deep learning.</li>
+        <li><strong>Standard voices:</strong> Concatenative TTS.</li>
+        <li><strong>Neural voices (NTTS):</strong> More natural, human-like speech.</li>
+        <li><strong>Brand Voice:</strong> Create a custom voice for your brand.</li>
+        <li><strong>SSML (Speech Synthesis Markup Language):</strong> Control pronunciation, rate, pitch, pauses.</li>
+        <li><strong>Lexicons:</strong> Customize pronunciation of specific words.</li>
+        <li>Output formats: MP3, OGG, PCM. Stream directly or store in S3.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🌐 Amazon Translate — Neural Machine Translation</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li>Translates text between 75+ languages in real-time or batch.</li>
+        <li><strong>Custom Terminology:</strong> Specify how brand names or technical terms should always be translated.</li>
+        <li><strong>Active Custom Translation:</strong> Provide parallel examples to customize translation style/domain.</li>
+        <li>Use cases: multilingual customer support, content localization, real-time chat translation.</li>
+        <li>Integrates with Comprehend (detect language first, then translate).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🔍 Amazon Textract — Document AI</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li>Goes beyond OCR — understands the <strong>structure</strong> of documents.</li>
+        <li><strong>Forms:</strong> Extracts key-value pairs (label: "Name", value: "John Smith").</li>
+        <li><strong>Tables:</strong> Extracts tabular data preserving rows/columns.</li>
+        <li><strong>Queries:</strong> Ask specific questions about a document ("What is the date?").</li>
+        <li><strong>Signatures:</strong> Detect signature fields.</li>
+        <li><strong>Identity Documents:</strong> Specialized extraction from driver's licenses, passports.</li>
+        <li><strong>Expense Documents:</strong> Automatically extract data from invoices, receipts.</li>
+        <li><strong>Lending:</strong> Extract data from mortgage documents.</li>
+        <li>Human in the loop via <strong>Amazon Augmented AI (A2I)</strong> for low-confidence extractions.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>💬 Amazon Lex — Conversational AI (Chatbots)</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li>Build conversational interfaces (chatbots, voice bots). Powers Alexa.</li>
+        <li><strong>Intent:</strong> What the user wants to do (e.g., OrderPizza, CheckBalance).</li>
+        <li><strong>Utterances:</strong> Sample phrases users might say for each intent.</li>
+        <li><strong>Slots:</strong> Parameters needed to fulfill intent (pizza size, toppings).</li>
+        <li><strong>Fulfillment:</strong> Lambda function executes the intent logic.</li>
+        <li>Deploys to: web apps, mobile, Twilio, Facebook Messenger, Slack, Connect.</li>
+        <li><strong>Amazon Connect:</strong> Cloud contact center that integrates with Lex for IVR.</li>
+        <li><strong>Amazon Kendra:</strong> Intelligent enterprise search (often paired with Lex for Q&A bots).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🎯 Amazon Personalize — Recommendations</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li>Real-time personalization and recommendation engine (same tech as Amazon.com).</li>
+        <li>Use cases: product recommendations, content recommendations, personalized rankings, next-best action.</li>
+        <li>Inputs: interaction history, item metadata, user metadata.</li>
+        <li><strong>Recipe:</strong> Pre-built algorithm for a specific use case (USER_PERSONALIZATION, RELATED_ITEMS, etc.).</li>
+        <li><strong>Campaign:</strong> Deployed recommendation endpoint.</li>
+        <li>No ML expertise needed — AWS handles model training.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🔮 Amazon Forecast — Time Series</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li>Accurate time series forecasting (same tech as Amazon.com demand forecasting).</li>
+        <li>Use cases: inventory planning, staffing, energy demand, financial planning.</li>
+        <li>Inputs: historical time series data + optional related data (weather, promotions).</li>
+        <li>AutoML selects the best algorithm automatically.</li>
+        <li>Note: Amazon is transitioning Forecast to SageMaker Canvas for future forecasting use cases.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🕵️ Amazon Fraud Detector — Anomaly/Fraud</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li>Identify potentially fraudulent activity using ML + 20 years of Amazon fraud detection expertise.</li>
+        <li>Use cases: new account fraud, online payment fraud, account takeover.</li>
+        <li>Train with your own data or use Amazon's pre-built models.</li>
+        <li><strong>Detector:</strong> Real-time fraud evaluation with rules + ML model scores.</li>
+        <li>Returns a fraud score and outcome (approve, review, reject).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🩺 Amazon HealthLake — Healthcare AI</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li>HIPAA-eligible data store for health data (FHIR R4 format).</li>
+        <li>Ingest, store, query structured and unstructured health data.</li>
+        <li>Built-in NLP (powered by Comprehend Medical) to extract medical info from clinical notes.</li>
+        <li>Query with SQL; visualize with Amazon QuickSight.</li>
+        <li>Use cases: population health analytics, clinical research, care coordination.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>👁️‍🗨️ Amazon Lookout Services — Industrial ML</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Lookout for Equipment:</strong> Detect abnormal equipment behavior using sensor data to prevent failures.</li>
+        <li><strong>Lookout for Vision:</strong> Detect product defects using computer vision on industrial images.</li>
+        <li><strong>Lookout for Metrics:</strong> Automatically detect anomalies in business metrics (sales, revenue, user activity).</li>
+        <li>All three: no ML expertise required, just provide your data.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>📊 Amazon QuickSight — BI with AI</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li>Cloud-native BI service with AI-powered features.</li>
+        <li><strong>Q (Natural Language Queries):</strong> Ask questions about your data in plain English.</li>
+        <li><strong>ML Insights:</strong> Auto-detect anomalies, forecasts, key drivers in dashboards.</li>
+        <li>Note: QuickSight Q powered by LLMs in newer versions.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ BEDROCK & GENAI ════════════════════════ -->
+<div id="bedrock" class="section">
+  <div class="section-header">
+    <div class="eyebrow">Domain 2 & 3</div>
+    <h2>Amazon Bedrock & Generative AI</h2>
+    <p>The most heavily tested area. Know every feature.</p>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>💎 What is Amazon Bedrock?</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li>Fully <strong>managed service</strong> to access foundation models via a single API.</li>
+        <li>No infrastructure to manage, no model weights downloaded.</li>
+        <li>Models from: <strong>Anthropic (Claude)</strong>, Amazon (Titan), Meta (Llama), Stability AI (SDXL), Cohere, Mistral, AI21 Labs.</li>
+        <li>Your data is <strong>never used to train</strong> the base models (data privacy).</li>
+        <li>Models run in your own AWS account.</li>
+        <li>Pay per token (on-demand) or provisioned throughput for consistent workloads.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🛠️ Bedrock Features — The Full List</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Model Playground / Chat:</strong> Test models interactively in the console.</li>
+        <li><strong>Fine-tuning:</strong> Customize a Bedrock model with your own labeled data for task-specific performance.</li>
+        <li><strong>Continued Pre-training:</strong> Provide unlabeled data to adapt model to your domain (e.g., specialized medical text).</li>
+        <li><strong>Knowledge Bases:</strong> Connect data sources (S3, Confluence, etc.) → automatically chunked, embedded, stored in vector DB → enables RAG.</li>
+        <li><strong>Agents:</strong> Multi-step AI agents that can take actions (call APIs, run Lambda, query databases). Define actions via OpenAPI schema.</li>
+        <li><strong>Guardrails:</strong> Safety controls — filter harmful content, PII, deny-list topics, hallucination reduction, grounding checks.</li>
+        <li><strong>Evaluation:</strong> Benchmark model outputs with automatic (ROUGE, BERTScore) or human evaluation.</li>
+        <li><strong>Batch Inference:</strong> Process large volumes of requests asynchronously (cheaper than on-demand).</li>
+        <li><strong>Provisioned Throughput:</strong> Reserved capacity for predictable, high-volume workloads.</li>
+        <li><strong>Model Catalog:</strong> Discover, compare, and select from available FMs.</li>
+        <li><strong>Watermark Detection:</strong> Detect if an image was generated by Amazon Titan Image Generator.</li>
+        <li><strong>Amazon Titan Models:</strong> AWS's own FMs. Titan Text (G1-Express, G1-Lite, G1-Premier), Titan Embeddings, Titan Multimodal Embeddings, Titan Image Generator.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🔧 Prompt Engineering Techniques</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Zero-shot:</strong> No examples provided. Just instruction. "Translate this to French."</li>
+        <li><strong>One-shot:</strong> One example provided before the task.</li>
+        <li><strong>Few-shot:</strong> Multiple examples provided. Helps model understand desired format/style.</li>
+        <li><strong>Chain of Thought (CoT):</strong> "Think step by step." Improves reasoning on complex problems.</li>
+        <li><strong>System Prompt:</strong> Background context/instructions for the model's behavior (persona, rules).</li>
+        <li><strong>Prompt Template:</strong> Reusable prompt with variables (e.g., {customer_name}, {query}).</li>
+        <li><strong>ReAct (Reason + Act):</strong> Alternate between reasoning and taking actions. Used in agents.</li>
+        <li><strong>Negative Prompting (Image Gen):</strong> Tell model what NOT to include.</li>
+        <li><strong>Prompt injection:</strong> Malicious input trying to override system instructions — Bedrock Guardrails can detect this.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>📚 RAG — Retrieval-Augmented Generation</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <p><strong>Problem:</strong> LLMs have a knowledge cutoff, hallucinate, don't know your private data.</p>
+      <p style="margin-top:8px;"><strong>RAG Solution:</strong></p>
+      <ul>
+        <li>1. Chunk your documents and convert to embeddings → store in vector DB.</li>
+        <li>2. User asks question → embed the question.</li>
+        <li>3. Find semantically similar chunks via vector similarity search.</li>
+        <li>4. Inject retrieved chunks into LLM prompt as context.</li>
+        <li>5. LLM generates answer grounded in your actual data.</li>
+        <li><strong>In AWS Bedrock:</strong> Knowledge Bases implements RAG automatically. Supports S3, Confluence, SharePoint, Salesforce, web crawlers.</li>
+        <li><strong>Vector DBs on AWS:</strong> OpenSearch Serverless, Aurora (pgvector), RDS (pgvector), Redis OSS, MongoDB Atlas, Pinecone.</li>
+        <li><strong>Benefits:</strong> Reduced hallucinations, up-to-date info, data privacy (your data stays in your account), citations.</li>
+        <li><strong>vs Fine-tuning:</strong> RAG = dynamic data retrieval; Fine-tuning = bake knowledge into model weights. RAG is cheaper & more updatable.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🤝 Bedrock Agents — Agentic AI</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li>Agents autonomously plan and execute multi-step tasks.</li>
+        <li><strong>Action Groups:</strong> Define capabilities the agent can use (Lambda functions, APIs described via OpenAPI).</li>
+        <li><strong>Knowledge Base integration:</strong> Agent can query RAG knowledge base for information.</li>
+        <li><strong>Orchestration:</strong> Agent decides which action to call, in what order. Uses ReAct framework.</li>
+        <li><strong>Memory:</strong> Agents can retain memory across sessions.</li>
+        <li><strong>Multi-agent collaboration:</strong> A supervisor agent delegates to specialist agents.</li>
+        <li><strong>Inline agents:</strong> Dynamically configure agents at runtime without pre-deployment.</li>
+        <li>Example: Customer service agent → retrieves order info (API call) + answers policy questions (RAG) + processes refund (Lambda).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🛡️ Bedrock Guardrails</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Content filters:</strong> Block harmful categories — hate speech, violence, sexual content, insults (configurable severity levels).</li>
+        <li><strong>Denied topics:</strong> Block specific topics you define (e.g., "competitor products", "investment advice").</li>
+        <li><strong>Word filters:</strong> Block specific words or phrases.</li>
+        <li><strong>PII redaction:</strong> Automatically detect and redact PII in inputs and outputs.</li>
+        <li><strong>Grounding check:</strong> Verify responses are grounded in the retrieved source documents (reduces hallucinations in RAG).</li>
+        <li><strong>Relevance check:</strong> Ensure response is relevant to the input query.</li>
+        <li><strong>Prompt attacks:</strong> Detect and block prompt injection attempts.</li>
+        <li>Apply guardrails to any Bedrock model or Bedrock Agent.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🔤 Amazon Bedrock Amazon Titan Models</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <table class="service-table">
+        <thead><tr><th>Model</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>Titan Text G1-Express</td><td>Fast, cost-effective text generation for summarization, Q&A, classification</td></tr>
+          <tr><td>Titan Text G1-Premier</td><td>Most capable Titan text model for complex reasoning</td></tr>
+          <tr><td>Titan Text Lite</td><td>Lightest/fastest Titan for simple tasks</td></tr>
+          <tr><td>Titan Embeddings V2</td><td>Generate text embeddings for RAG/semantic search</td></tr>
+          <tr><td>Titan Multimodal Embeddings</td><td>Embeddings for text+images (multimodal search)</td></tr>
+          <tr><td>Titan Image Generator G1</td><td>Generate/edit images from text prompts. Includes invisible watermarks.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🔬 PartyRock — Bedrock Playground</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li>No-code app builder powered by Bedrock. Build GenAI apps by drag-and-dropping widgets.</li>
+        <li>Great for prototyping and demos without writing code.</li>
+        <li>Share apps publicly. No AWS account needed to use shared apps.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ SAGEMAKER ════════════════════════ -->
+<div id="sagemaker" class="section">
+  <div class="section-header">
+    <div class="eyebrow">Custom ML Platform</div>
+    <h2>Amazon SageMaker — Build, Train & Deploy ML</h2>
+    <p>Use SageMaker when you need custom models or full control over the ML lifecycle.</p>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🏗️ SageMaker Core Components</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <table class="service-table">
+        <thead><tr><th>Component</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>Studio</td><td>Unified IDE for ML (JupyterLab-based). One place for entire ML workflow.</td></tr>
+          <tr><td>Studio Lab</td><td>Free ML learning environment (no AWS account needed). For education.</td></tr>
+          <tr><td>Notebooks</td><td>Managed Jupyter notebooks with pre-configured ML environments.</td></tr>
+          <tr><td>Ground Truth</td><td>Data labeling with humans + active learning. Build training datasets.</td></tr>
+          <tr><td>Data Wrangler</td><td>No-code data prep, transformation, and feature engineering with 300+ transforms.</td></tr>
+          <tr><td>Feature Store</td><td>Centralized feature repository for online (real-time) and offline (batch) serving.</td></tr>
+          <tr><td>Training Jobs</td><td>Managed, scalable model training on EC2. Pay only for training time.</td></tr>
+          <tr><td>Hyperparameter Tuning</td><td>Automated Bayesian hyperparameter optimization (HPO).</td></tr>
+          <tr><td>Autopilot</td><td>AutoML — automatically creates best ML models from tabular data. Explains choices.</td></tr>
+          <tr><td>JumpStart</td><td>Pre-trained models and solution templates. One-click deploy/fine-tune.</td></tr>
+          <tr><td>Endpoints</td><td>Deploy models to real-time, serverless, async, or batch inference endpoints.</td></tr>
+          <tr><td>Model Registry</td><td>Versioning and lifecycle management for models.</td></tr>
+          <tr><td>Pipelines</td><td>CI/CD for ML — define and automate ML workflows (MLOps).</td></tr>
+          <tr><td>Experiments</td><td>Track and compare ML experiments (hyperparams, metrics, artifacts).</td></tr>
+          <tr><td>Clarify</td><td>Detect bias in data and models; explain predictions (SHAP values).</td></tr>
+          <tr><td>Model Monitor</td><td>Detect data drift and model degradation in production.</td></tr>
+          <tr><td>Canvas</td><td>No-code ML for business analysts. Point-and-click model building.</td></tr>
+          <tr><td>Edge Manager</td><td>Deploy and manage ML models on edge devices (IoT).</td></tr>
+          <tr><td>Neo</td><td>Compile and optimize models for specific hardware (edge or cloud).</td></tr>
+          <tr><td>Model Cards</td><td>Document model purpose, training data, performance, and limitations.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🎯 SageMaker Inference Types</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Real-time Endpoints:</strong> Low-latency, synchronous predictions. Always-on EC2 instances. Best for &lt;60s response.</li>
+        <li><strong>Serverless Inference:</strong> Scale to zero. Pay only when invoked. Best for intermittent/infrequent traffic. Cold start possible.</li>
+        <li><strong>Asynchronous Inference:</strong> For large payloads or long-running predictions. Request queued, result stored in S3.</li>
+        <li><strong>Batch Transform:</strong> Run predictions on a large dataset all at once. Offline scoring. Cost-effective for bulk.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🎯 SageMaker Clarify — Bias & Explainability</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Pre-training bias detection:</strong> Check training data for imbalance before training.</li>
+        <li><strong>Post-training bias detection:</strong> Check trained model predictions for bias.</li>
+        <li><strong>Explainability:</strong> SHAP (SHapley Additive exPlanations) values — which features most influenced each prediction.</li>
+        <li><strong>Model monitor integration:</strong> Continuously check for bias drift in production.</li>
+        <li>Key bias metrics: Class Imbalance (CI), Difference in Positive Proportions (DPP), Disparate Impact.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🏗️ SageMaker Built-in Algorithms</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <table class="service-table">
+        <thead><tr><th>Algorithm</th><th>Use Case</th></tr></thead>
+        <tbody>
+          <tr><td>XGBoost</td><td>Classification, regression — most popular for tabular data</td></tr>
+          <tr><td>Linear Learner</td><td>Binary/multiclass classification, regression</td></tr>
+          <tr><td>Random Cut Forest (RCF)</td><td>Anomaly detection in time-series data</td></tr>
+          <tr><td>K-Means</td><td>Clustering</td></tr>
+          <tr><td>PCA</td><td>Dimensionality reduction</td></tr>
+          <tr><td>Factorization Machines</td><td>Click prediction, recommendation systems</td></tr>
+          <tr><td>Neural Topic Model (NTM)</td><td>Topic modeling from documents</td></tr>
+          <tr><td>BlazingText</td><td>Word2Vec + text classification at scale</td></tr>
+          <tr><td>Seq2Seq</td><td>Sequence-to-sequence (translation, summarization)</td></tr>
+          <tr><td>DeepAR</td><td>Probabilistic time-series forecasting</td></tr>
+          <tr><td>Object Detection / Image Classification</td><td>Computer vision tasks</td></tr>
+          <tr><td>Semantic Segmentation</td><td>Pixel-level image labeling</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ SECURITY ════════════════════════ -->
+<div id="security" class="section">
+  <div class="section-header">
+    <div class="eyebrow">Domain 5</div>
+    <h2>Security for AI Systems on AWS</h2>
+    <p>IAM, encryption, network security, and AI-specific security.</p>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🔑 IAM — Identity & Access Management</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Principle of Least Privilege:</strong> Grant only the permissions needed. Always.</li>
+        <li><strong>Users:</strong> Individual identities. Use for human access to AWS console/API.</li>
+        <li><strong>Groups:</strong> Collections of users sharing the same permissions.</li>
+        <li><strong>Roles:</strong> Assumed by services (EC2, Lambda, SageMaker) or federated users. Temporary credentials. Best practice.</li>
+        <li><strong>Policies:</strong> JSON documents that allow/deny actions on resources. Attached to users/groups/roles.</li>
+        <li><strong>Resource-based policies:</strong> Attached directly to a resource (e.g., S3 bucket policy).</li>
+        <li><strong>Service Control Policies (SCPs):</strong> Org-level guardrails — restrict what accounts can do.</li>
+        <li><strong>Permission Boundaries:</strong> Maximum permissions a role/user can have.</li>
+        <li><strong>IAM for Bedrock:</strong> Control who can invoke Bedrock APIs, access knowledge bases, manage guardrails.</li>
+        <li><strong>MFA:</strong> Multi-factor authentication — require for sensitive actions and root account.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🔐 Encryption</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Encryption at rest:</strong> Data encrypted when stored. S3 SSE-S3, SSE-KMS, SSE-C. SageMaker storage encrypted with KMS.</li>
+        <li><strong>Encryption in transit:</strong> TLS/HTTPS for all AWS API calls. Enforced by default.</li>
+        <li><strong>AWS KMS (Key Management Service):</strong> Create/manage/rotate encryption keys. Customer Managed Keys (CMK) for control. Integrates with S3, SageMaker, Bedrock, etc.</li>
+        <li><strong>AWS CloudHSM:</strong> Hardware security module — dedicated hardware for your crypto keys. More control than KMS.</li>
+        <li><strong>Client-side encryption:</strong> Encrypt before sending to AWS. You manage keys.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🌐 Network Security</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>VPC (Virtual Private Cloud):</strong> Isolated network. Deploy SageMaker in VPC to prevent internet exposure.</li>
+        <li><strong>Private Endpoints (VPC Interface Endpoints):</strong> Access Bedrock, SageMaker APIs without internet — traffic stays in AWS network.</li>
+        <li><strong>Security Groups:</strong> Stateful firewall at instance level. Allow/deny specific ports.</li>
+        <li><strong>NACLs:</strong> Stateless firewall at subnet level.</li>
+        <li><strong>VPN / Direct Connect:</strong> Secure connection between on-premises and AWS.</li>
+        <li><strong>AWS PrivateLink:</strong> Private connectivity to AWS services, exposing services without internet.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🔎 Monitoring & Threat Detection</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <table class="service-table">
+        <thead><tr><th>Service</th><th>What It Does</th></tr></thead>
+        <tbody>
+          <tr><td>AWS CloudTrail</td><td>API call logging — who did what, when, from where. Audit trail for all AWS actions.</td></tr>
+          <tr><td>Amazon CloudWatch</td><td>Metrics, logs, alarms, dashboards. Monitor SageMaker training/endpoints, Bedrock usage.</td></tr>
+          <tr><td>Amazon GuardDuty</td><td>Threat detection using ML — suspicious activity, compromised accounts, cryptomining, unusual API calls.</td></tr>
+          <tr><td>AWS Security Hub</td><td>Centralized security findings across GuardDuty, Inspector, Macie, etc. Security posture dashboard.</td></tr>
+          <tr><td>Amazon Macie</td><td>Uses ML to discover and protect sensitive data (PII) in S3 automatically.</td></tr>
+          <tr><td>AWS Inspector</td><td>Automated vulnerability scanning for EC2, Lambda, container images.</td></tr>
+          <tr><td>AWS Config</td><td>Track resource configuration changes and compliance against rules.</td></tr>
+          <tr><td>VPC Flow Logs</td><td>Capture network traffic metadata in VPC (IP addresses, ports, accept/reject).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🛡️ AI-Specific Security Concerns</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Prompt injection:</strong> Malicious prompt overrides system instructions. Bedrock Guardrails detects this.</li>
+        <li><strong>Data poisoning:</strong> Attacker corrupts training data to manipulate model behavior.</li>
+        <li><strong>Model inversion:</strong> Attacker reverse-engineers private training data from model outputs.</li>
+        <li><strong>Model extraction:</strong> Attacker queries model to recreate it (IP theft).</li>
+        <li><strong>Adversarial attacks:</strong> Perturb input data to fool model (fool an image classifier).</li>
+        <li><strong>Data privacy:</strong> Training data may contain PII. Use SageMaker Ground Truth + Macie to detect. Anonymize before training.</li>
+        <li><strong>Bedrock data privacy:</strong> Your prompts and completions are NOT used to train models. Not shared with model providers. Stored encrypted.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ GOVERNANCE ════════════════════════ -->
+<div id="governance" class="section">
+  <div class="section-header">
+    <div class="eyebrow">Domain 4 & 5</div>
+    <h2>Governance, Compliance & Responsible AI</h2>
+    <p>Ethics, fairness, transparency, and regulatory compliance for AI systems.</p>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>⚖️ Responsible AI Principles</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Fairness:</strong> Model should not discriminate based on protected attributes (race, gender, age). Measure & mitigate bias.</li>
+        <li><strong>Transparency:</strong> Stakeholders should understand how AI makes decisions. Model cards document this.</li>
+        <li><strong>Explainability:</strong> Ability to explain why a model made a specific prediction. Supports trust and debugging. SageMaker Clarify / SHAP.</li>
+        <li><strong>Privacy:</strong> Protect user data used in training/inference. Anonymize, minimize data collection.</li>
+        <li><strong>Robustness:</strong> Model should perform reliably across diverse conditions; resistant to adversarial inputs.</li>
+        <li><strong>Human oversight:</strong> Keep humans in the loop for high-stakes decisions (hiring, lending, medical). Amazon A2I.</li>
+        <li><strong>Accountability:</strong> Clear ownership of AI system behavior and outcomes.</li>
+        <li><strong>Safety:</strong> Prevent AI from causing harm. Guardrails, testing, monitoring.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>📋 Model Cards</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li>Documentation artifact for a trained ML model — transparency tool.</li>
+        <li>Contents: model description, intended uses, out-of-scope uses, training data, evaluation metrics, ethical considerations, limitations, caveats.</li>
+        <li>SageMaker supports auto-generated and custom model cards.</li>
+        <li>Stored in SageMaker Model Registry alongside the model version.</li>
+        <li>Helps communicate model behavior to non-technical stakeholders.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>👤 Amazon Augmented AI (A2I) — Human in the Loop</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li>Easily incorporate human review into ML predictions.</li>
+        <li><strong>Workflow:</strong> Model makes prediction → if confidence below threshold → route to human reviewer → human corrects/confirms → feedback improves future model.</li>
+        <li>Built-in task types: Textract forms, Rekognition image moderation.</li>
+        <li>Custom task types for any ML prediction.</li>
+        <li>Reviewers can be: Amazon Mechanical Turk, third-party vendors, or your own private workforce.</li>
+        <li>Use cases: medical document review, financial transaction review, content moderation.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>📜 Compliance & Regulatory Services</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <table class="service-table">
+        <thead><tr><th>Service</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>AWS Artifact</td><td>Download AWS compliance reports (SOC2, ISO, PCI-DSS, HIPAA BAA). Self-service compliance portal.</td></tr>
+          <tr><td>AWS Audit Manager</td><td>Continuously audit AWS usage for compliance. Automates evidence collection. Frameworks: GDPR, HIPAA, SOC2.</td></tr>
+          <tr><td>AWS Config</td><td>Continuous configuration monitoring. Rules check compliance (e.g., "all S3 buckets must be encrypted").</td></tr>
+          <tr><td>AWS Organizations</td><td>Manage multiple accounts. Apply SCPs for organization-wide governance.</td></tr>
+          <tr><td>AWS Control Tower</td><td>Set up and govern a multi-account AWS environment with Landing Zone. Guardrails for accounts.</td></tr>
+          <tr><td>AWS Service Catalog</td><td>IT service catalog — only approved services/templates can be used. Governance for provisioning.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🏥 HIPAA & Healthcare Compliance</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>HIPAA:</strong> Health Insurance Portability and Accountability Act — protects PHI (Protected Health Information).</li>
+        <li><strong>PHI vs PII:</strong> PHI = health info linked to individual. PII = any personally identifiable info.</li>
+        <li><strong>BAA (Business Associate Agreement):</strong> Contract between covered entity and AWS. Required for HIPAA workloads. Sign via AWS Artifact.</li>
+        <li><strong>HIPAA-eligible AWS services:</strong> Comprehend Medical, Transcribe Medical, HealthLake, S3, SageMaker (with proper controls).</li>
+        <li>Not all AWS services are HIPAA-eligible — check the list before building health workloads.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      <h3>🧭 MLOps & Model Governance</h3>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <ul>
+        <li><strong>MLOps:</strong> Applying DevOps principles to ML — automate build, test, deploy of models.</li>
+        <li><strong>SageMaker Pipelines:</strong> Define ML workflow as DAG. Automates data prep → training → evaluation → deployment.</li>
+        <li><strong>SageMaker Model Registry:</strong> Version models, track lineage, approval workflow (Pending → Approved → Rejected).</li>
+        <li><strong>SageMaker Model Monitor:</strong> Detect data drift (input distribution changes) and model quality drift in production. Alert when metrics degrade.</li>
+        <li><strong>SageMaker Lineage Tracking:</strong> Automatically tracks all ML artifacts and their relationships.</li>
+        <li><strong>CI/CD for ML:</strong> SageMaker Pipelines + CodePipeline + CodeBuild = fully automated ML deployment pipeline.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ CHEAT SHEET ════════════════════════ -->
+<div id="cheatsheet" class="section">
+  <div class="section-header">
+    <div class="eyebrow">Quick Reference</div>
+    <h2>Exam Cheat Sheet</h2>
+    <p>All the key facts distilled. Study this last.</p>
+  </div>
+
+  <div class="cheat-grid">
+    <div class="cheat-card">
+      <div class="cheat-header">SERVICE → PURPOSE</div>
+      <div class="cheat-body">
+        <dl>
+          <dt>Bedrock</dt><dd>Managed FM access via API</dd>
+          <dt>SageMaker</dt><dd>Custom ML lifecycle</dd>
+          <dt>Rekognition</dt><dd>Images & video AI</dd>
+          <dt>Comprehend</dt><dd>NLP text analysis</dd>
+          <dt>Transcribe</dt><dd>Speech → text</dd>
+          <dt>Polly</dt><dd>Text → speech</dd>
+          <dt>Translate</dt><dd>Language translation</dd>
+          <dt>Textract</dt><dd>Document OCR + structure</dd>
+          <dt>Lex</dt><dd>Chatbots / voice bots</dd>
+          <dt>Personalize</dt><dd>Recommendations</dd>
+          <dt>Forecast</dt><dd>Time-series forecast</dd>
+          <dt>Fraud Detector</dt><dd>Fraud prevention</dd>
+          <dt>Kendra</dt><dd>Enterprise search</dd>
+          <dt>A2I</dt><dd>Human review loop</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="cheat-card">
+      <div class="cheat-header">MEDICAL / HEALTHCARE</div>
+      <div class="cheat-body">
+        <dl>
+          <dt>Comp. Medical</dt><dd>Clinical NLP, PHI detection</dd>
+          <dt>Transcribe Medical</dt><dd>Medical speech-to-text</dd>
+          <dt>HealthLake</dt><dd>FHIR health data store</dd>
+          <dt>Textract</dt><dd>Medical document extraction</dd>
+          <dt>A2I</dt><dd>Human review of AI in healthcare</dd>
+          <dt>HIPAA BAA</dt><dd>Via AWS Artifact</dd>
+          <dt>PHI</dt><dd>Protected Health Info</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="cheat-card">
+      <div class="cheat-header">GENAI KEY TERMS</div>
+      <div class="cheat-body">
+        <dl>
+          <dt>Foundation Model</dt><dd>Large pre-trained, multi-task</dd>
+          <dt>LLM</dt><dd>Language-focused FM</dd>
+          <dt>Token</dt><dd>~4 chars / 0.75 words</dd>
+          <dt>Embedding</dt><dd>Vector of semantic meaning</dd>
+          <dt>RAG</dt><dd>Retrieval + generation</dd>
+          <dt>Hallucination</dt><dd>Confident false output</dd>
+          <dt>Temperature</dt><dd>0=deterministic, 1=random</dd>
+          <dt>Fine-tuning</dt><dd>Adapt FM to your task</dd>
+          <dt>Guardrails</dt><dd>Safety filters for Bedrock</dd>
+          <dt>Prompt injection</dt><dd>Malicious override attempt</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="cheat-card">
+      <div class="cheat-header">SECURITY SERVICES</div>
+      <div class="cheat-body">
+        <dl>
+          <dt>IAM</dt><dd>Identity & access control</dd>
+          <dt>KMS</dt><dd>Encryption key management</dd>
+          <dt>CloudTrail</dt><dd>API audit logging</dd>
+          <dt>GuardDuty</dt><dd>Threat detection (ML)</dd>
+          <dt>Macie</dt><dd>PII discovery in S3</dd>
+          <dt>Security Hub</dt><dd>Central security findings</dd>
+          <dt>Inspector</dt><dd>Vulnerability scanning</dd>
+          <dt>Config</dt><dd>Config compliance rules</dd>
+          <dt>Artifact</dt><dd>Compliance reports download</dd>
+          <dt>PrivateLink</dt><dd>Private service endpoints</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="cheat-card">
+      <div class="cheat-header">ML TYPES → EXAMPLE</div>
+      <div class="cheat-body">
+        <dl>
+          <dt>Supervised</dt><dd>Spam detection (labeled)</dd>
+          <dt>Unsupervised</dt><dd>Customer segmentation</dd>
+          <dt>Reinforcement</dt><dd>Game playing, RLHF</dd>
+          <dt>Transfer</dt><dd>Fine-tune BERT for your task</dd>
+          <dt>Self-supervised</dt><dd>LLM pretraining</dd>
+          <dt>Semi-supervised</dt><dd>Few labels + lots of data</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="cheat-card">
+      <div class="cheat-header">SAGEMAKER COMPONENTS</div>
+      <div class="cheat-body">
+        <dl>
+          <dt>Ground Truth</dt><dd>Data labeling</dd>
+          <dt>Data Wrangler</dt><dd>No-code data prep</dd>
+          <dt>Autopilot</dt><dd>AutoML on tabular data</dd>
+          <dt>Canvas</dt><dd>No-code ML for analysts</dd>
+          <dt>JumpStart</dt><dd>Pre-built models</dd>
+          <dt>Clarify</dt><dd>Bias detection + SHAP</dd>
+          <dt>Model Monitor</dt><dd>Drift detection</dd>
+          <dt>Pipelines</dt><dd>MLOps automation</dd>
+          <dt>Feature Store</dt><dd>Shared feature repository</dd>
+          <dt>Model Cards</dt><dd>Model documentation</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="cheat-card">
+      <div class="cheat-header">RESPONSIBLE AI</div>
+      <div class="cheat-body">
+        <dl>
+          <dt>Fairness</dt><dd>No discriminatory outcomes</dd>
+          <dt>Explainability</dt><dd>Why did model predict X?</dd>
+          <dt>Transparency</dt><dd>Document model behavior</dd>
+          <dt>SHAP</dt><dd>Feature importance per prediction</dd>
+          <dt>Bias metrics</dt><dd>CI, DPP, Disparate Impact</dd>
+          <dt>Model Cards</dt><dd>Transparency documentation</dd>
+          <dt>A2I</dt><dd>Human in the loop</dd>
+          <dt>Data drift</dt><dd>Inputs changing over time</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="cheat-card">
+      <div class="cheat-header">BEDROCK RAG STACK</div>
+      <div class="cheat-body">
+        <dl>
+          <dt>Data source</dt><dd>S3, Confluence, web, etc.</dd>
+          <dt>Chunking</dt><dd>Split docs into pieces</dd>
+          <dt>Embeddings</dt><dd>Titan Embeddings V2</dd>
+          <dt>Vector DB</dt><dd>OpenSearch / Aurora</dd>
+          <dt>Retrieval</dt><dd>Similarity search</dd>
+          <dt>Grounding</dt><dd>Inject context into prompt</dd>
+          <dt>Guardrails</dt><dd>Grounding check enabled</dd>
+          <dt>Citation</dt><dd>Source attribution</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:20px;">
+    <div class="hb-title">🎯 Exam Decision Tree — Quick Rules</div>
+    <ul style="list-style:none;padding:0;">
+      <li style="font-size:13px;color:var(--text-muted);padding:4px 0 4px 14px;position:relative;border-bottom:1px solid rgba(255,255,255,0.05);"><span style="position:absolute;left:0;color:var(--aws-orange)">›</span> <strong>Use existing AI service (Rekognition, Comprehend, etc.)</strong> → when you don't want to build/train models</li>
+      <li style="font-size:13px;color:var(--text-muted);padding:4px 0 4px 14px;position:relative;border-bottom:1px solid rgba(255,255,255,0.05);"><span style="position:absolute;left:0;color:var(--aws-orange)">›</span> <strong>Use Bedrock</strong> → when you want to use or fine-tune foundation models via API</li>
+      <li style="font-size:13px;color:var(--text-muted);padding:4px 0 4px 14px;position:relative;border-bottom:1px solid rgba(255,255,255,0.05);"><span style="position:absolute;left:0;color:var(--aws-orange)">›</span> <strong>Use SageMaker</strong> → when you need to build custom ML models from scratch</li>
+      <li style="font-size:13px;color:var(--text-muted);padding:4px 0 4px 14px;position:relative;border-bottom:1px solid rgba(255,255,255,0.05);"><span style="position:absolute;left:0;color:var(--aws-orange)">›</span> <strong>Reduce hallucinations</strong> → RAG (Knowledge Bases) + Guardrails (grounding check)</li>
+      <li style="font-size:13px;color:var(--text-muted);padding:4px 0 4px 14px;position:relative;border-bottom:1px solid rgba(255,255,255,0.05);"><span style="position:absolute;left:0;color:var(--aws-orange)">›</span> <strong>Data privacy in GenAI</strong> → Bedrock doesn't use your data for training; Guardrails for PII</li>
+      <li style="font-size:13px;color:var(--text-muted);padding:4px 0 4px 14px;position:relative;border-bottom:1px solid rgba(255,255,255,0.05);"><span style="position:absolute;left:0;color:var(--aws-orange)">›</span> <strong>Explain a model prediction</strong> → SageMaker Clarify (SHAP values)</li>
+      <li style="font-size:13px;color:var(--text-muted);padding:4px 0 4px 14px;position:relative;border-bottom:1px solid rgba(255,255,255,0.05);"><span style="position:absolute;left:0;color:var(--aws-orange)">›</span> <strong>Detect bias</strong> → SageMaker Clarify (pre-training + post-training bias detection)</li>
+      <li style="font-size:13px;color:var(--text-muted);padding:4px 0 4px 14px;position:relative;border-bottom:1px solid rgba(255,255,255,0.05);"><span style="position:absolute;left:0;color:var(--aws-orange)">›</span> <strong>Model degradation in prod</strong> → SageMaker Model Monitor</li>
+      <li style="font-size:13px;color:var(--text-muted);padding:4px 0 4px 14px;position:relative;border-bottom:1px solid rgba(255,255,255,0.05);"><span style="position:absolute;left:0;color:var(--aws-orange)">›</span> <strong>PII in S3</strong> → Amazon Macie</li>
+      <li style="font-size:13px;color:var(--text-muted);padding:4px 0 4px 14px;position:relative;"><span style="position:absolute;left:0;color:var(--aws-orange)">›</span> <strong>Who made API call</strong> → AWS CloudTrail</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════ QUIZ ════════════════════════ -->
+<div id="quiz" class="section">
+  <div class="section-header">
+    <div class="eyebrow">Self-Assessment</div>
+    <h2>Practice Quiz — 30 Questions</h2>
+    <p>Exam-style questions covering all domains. Aim for 100%.</p>
+  </div>
+
+  <div class="quiz-container" id="quizContainer">
+    <div class="quiz-progress" id="quizProgress">Question 1 of 30</div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:3.3%"></div></div>
+    <div id="questionArea"></div>
+    <div class="quiz-nav">
+      <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Next →</button>
+      <button class="btn btn-outline" onclick="restartQuiz()">Restart</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// ── TAB SWITCHING ──
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ── ACCORDION ──
+function toggleAcc(header) {
+  const body = header.nextElementSibling;
+  const isOpen = header.classList.contains('open');
+  // close all
+  document.querySelectorAll('.acc-header.open').forEach(h => {
+    h.classList.remove('open');
+    h.nextElementSibling.classList.remove('open');
+  });
+  if (!isOpen) {
+    header.classList.add('open');
+    body.classList.add('open');
+  }
+}
+
+// ── QUIZ DATA ──
+const questions = [
+  {
+    q: "Which AWS service allows you to access foundation models like Claude and Titan via a single managed API?",
+    opts: ["Amazon SageMaker JumpStart", "Amazon Bedrock", "AWS DeepComposer", "Amazon Lex"],
+    a: 1,
+    exp: "<strong>Amazon Bedrock</strong> is the fully managed service that provides access to foundation models from Anthropic (Claude), Amazon (Titan), Meta (Llama), and others — all via a single API, with no infrastructure to manage."
+  },
+  {
+    q: "A company wants to analyze customer support emails to automatically detect whether the sentiment is positive, negative, or neutral. Which AWS service is most appropriate?",
+    opts: ["Amazon Rekognition", "Amazon Transcribe", "Amazon Comprehend", "Amazon Textract"],
+    a: 2,
+    exp: "<strong>Amazon Comprehend</strong> is the NLP service. It provides built-in sentiment analysis (Positive/Negative/Neutral/Mixed) without requiring any ML expertise."
+  },
+  {
+    q: "What is the primary benefit of Retrieval-Augmented Generation (RAG) in generative AI applications?",
+    opts: ["It speeds up model inference time", "It reduces hallucinations by grounding responses in retrieved context", "It increases the model's context window", "It fine-tunes the model on new data"],
+    a: 1,
+    exp: "<strong>RAG</strong> retrieves relevant documents from a knowledge base and injects them into the prompt, grounding the LLM response in factual, up-to-date information — significantly reducing hallucinations."
+  },
+  {
+    q: "A healthcare company needs to extract medication names, dosages, and procedures from clinical notes. Which service should they use?",
+    opts: ["Amazon Comprehend", "Amazon Comprehend Medical", "Amazon Textract", "Amazon Transcribe Medical"],
+    a: 1,
+    exp: "<strong>Amazon Comprehend Medical</strong> is specifically designed for clinical text. It extracts medical entities like medications, dosages, procedures, conditions, and anatomy, and can detect PHI."
+  },
+  {
+    q: "Which SageMaker feature helps you detect bias in your training data BEFORE model training begins?",
+    opts: ["SageMaker Model Monitor", "SageMaker Clarify (pre-training bias)", "SageMaker Autopilot", "SageMaker Experiments"],
+    a: 1,
+    exp: "<strong>SageMaker Clarify</strong> supports both pre-training bias detection (check data imbalance before training) and post-training bias detection (check model predictions for bias). It also provides SHAP-based explainability."
+  },
+  {
+    q: "Which AWS service uses machine learning to automatically discover and protect sensitive data (PII) stored in Amazon S3?",
+    opts: ["AWS GuardDuty", "Amazon Macie", "AWS Inspector", "AWS Config"],
+    a: 1,
+    exp: "<strong>Amazon Macie</strong> uses ML to automatically discover, classify, and protect sensitive data in S3 — including PII like names, credit card numbers, and social security numbers."
+  },
+  {
+    q: "A developer is building a chatbot for a travel booking website. Which AWS service is designed to create conversational interfaces?",
+    opts: ["Amazon Polly", "Amazon Lex", "Amazon Connect", "Amazon Comprehend"],
+    a: 1,
+    exp: "<strong>Amazon Lex</strong> (the same technology powering Alexa) provides automated speech recognition (ASR) and natural language understanding (NLU) to build conversational chatbots and voice assistants."
+  },
+  {
+    q: "What does 'temperature' control in a large language model?",
+    opts: ["The processing speed of the model", "The maximum number of output tokens", "The randomness/creativity of the generated output", "The model's training learning rate"],
+    a: 2,
+    exp: "In LLMs, <strong>temperature</strong> controls output randomness. Temperature 0 = deterministic/reproducible. Temperature approaching 1 = more creative and varied output. It does not affect processing speed or token limits."
+  },
+  {
+    q: "Which Bedrock feature allows you to define safety controls that filter harmful content, deny specific topics, and redact PII in model inputs and outputs?",
+    opts: ["Bedrock Agents", "Bedrock Knowledge Bases", "Bedrock Guardrails", "Bedrock Fine-tuning"],
+    a: 2,
+    exp: "<strong>Bedrock Guardrails</strong> provides configurable safety layers — content filters (hate/violence/sexual), denied topics, word filters, PII redaction, grounding checks, and prompt injection detection."
+  },
+  {
+    q: "A company wants to analyze industrial machinery sensor data to detect abnormal patterns that could predict equipment failures. Which AWS service is most appropriate?",
+    opts: ["Amazon Rekognition Custom Labels", "Amazon Lookout for Equipment", "Amazon Forecast", "SageMaker Random Cut Forest"],
+    a: 1,
+    exp: "<strong>Amazon Lookout for Equipment</strong> uses ML trained on sensor data to detect abnormal equipment behavior and predict failures — no ML expertise required. Lookout for Vision is for visual defect detection."
+  },
+  {
+    q: "Which type of machine learning is used when you have training data with known correct answers (labels)?",
+    opts: ["Unsupervised learning", "Reinforcement learning", "Supervised learning", "Self-supervised learning"],
+    a: 2,
+    exp: "<strong>Supervised learning</strong> uses labeled training data (input-output pairs). The model learns to map inputs to the correct outputs. Examples: classification (spam/not spam) and regression (predict house price)."
+  },
+  {
+    q: "What is the purpose of AWS CloudTrail in the context of AI/ML workloads?",
+    opts: ["Detect anomalies in model predictions", "Log all API calls made to AWS services for audit and compliance", "Monitor model performance drift", "Scan for vulnerabilities in ML containers"],
+    a: 1,
+    exp: "<strong>AWS CloudTrail</strong> records every API call made in your AWS account — who made it, when, from where, and what parameters. Essential for audit trails, compliance, and security investigation."
+  },
+  {
+    q: "Which SageMaker feature provides a no-code/low-code machine learning experience specifically designed for business analysts?",
+    opts: ["SageMaker Studio", "SageMaker Canvas", "SageMaker Autopilot", "SageMaker Data Wrangler"],
+    a: 1,
+    exp: "<strong>SageMaker Canvas</strong> is the no-code ML interface for business users. They can upload data, build ML models, and get predictions without writing any code. It uses AutoML under the hood."
+  },
+  {
+    q: "A company wants to ensure their generative AI application only answers questions related to their product catalog and refuses to discuss competitor products. Which Bedrock feature implements this?",
+    opts: ["Bedrock Fine-tuning", "Bedrock Guardrails — Denied Topics", "Bedrock Knowledge Bases", "Bedrock Provisioned Throughput"],
+    a: 1,
+    exp: "<strong>Bedrock Guardrails — Denied Topics</strong> allows you to define specific topics the model should refuse to discuss. This is how you restrict the model to only answer relevant questions."
+  },
+  {
+    q: "What is a 'hallucination' in the context of large language models?",
+    opts: ["When the model runs out of memory", "When the model generates confident but factually incorrect information", "When the model refuses to answer a question", "When the model's temperature is set too high"],
+    a: 1,
+    exp: "A <strong>hallucination</strong> is when an LLM generates text that sounds plausible and confident but is factually incorrect or entirely fabricated. Mitigations include RAG, grounding checks in Guardrails, and lower temperature settings."
+  },
+  {
+    q: "Which AWS service should you use to download official compliance reports (like SOC2 or HIPAA BAA) that you need to share with auditors?",
+    opts: ["AWS Config", "AWS Audit Manager", "AWS Artifact", "AWS Security Hub"],
+    a: 2,
+    exp: "<strong>AWS Artifact</strong> is the self-service portal where you can download AWS compliance reports (SOC1, SOC2, ISO 27001, PCI-DSS) and manage compliance agreements like the HIPAA Business Associate Agreement (BAA)."
+  },
+  {
+    q: "A machine learning model performs very well on training data but poorly on new, unseen data. What is this problem called?",
+    opts: ["Underfitting", "Data leakage", "Overfitting", "Bias-variance balance"],
+    a: 2,
+    exp: "<strong>Overfitting</strong> occurs when a model memorizes training data instead of learning general patterns. It has high training accuracy but poor generalization. Fixes: regularization, more training data, dropout, simpler models."
+  },
+  {
+    q: "Which AWS service provides real-time, personalized product recommendations similar to those on Amazon.com?",
+    opts: ["Amazon Forecast", "Amazon Personalize", "Amazon Kendra", "Amazon Fraud Detector"],
+    a: 1,
+    exp: "<strong>Amazon Personalize</strong> uses the same recommendation technology as Amazon.com. It creates real-time, personalized recommendations for items, content, or search rankings based on user behavior and metadata."
+  },
+  {
+    q: "In Amazon Bedrock Knowledge Bases, which type of database stores the vector embeddings used for similarity search in RAG?",
+    opts: ["Amazon RDS (relational)", "Amazon DynamoDB (NoSQL key-value)", "Vector database (e.g., OpenSearch Serverless)", "Amazon Redshift (data warehouse)"],
+    a: 2,
+    exp: "Bedrock Knowledge Bases stores embeddings in a <strong>vector database</strong>. Supported options include OpenSearch Serverless, Aurora (pgvector), RDS (pgvector), Redis OSS, MongoDB Atlas, and Pinecone. Vector DBs enable fast similarity search."
+  },
+  {
+    q: "Which SageMaker inference option automatically scales to zero when not in use, making it cost-effective for intermittent workloads?",
+    opts: ["Real-time endpoints", "Asynchronous inference", "Serverless inference", "Batch transform"],
+    a: 2,
+    exp: "<strong>SageMaker Serverless Inference</strong> automatically scales to zero between requests and scales up when invoked. You only pay per prediction. Trade-off: cold start latency. Best for infrequent, intermittent traffic."
+  },
+  {
+    q: "What does Amazon Rekognition Custom Labels allow you to do?",
+    opts: ["Label training data using human annotators", "Train a custom image classifier using your own labeled images — no ML expertise needed", "Add custom metadata labels to S3 objects", "Create custom speech recognition vocabularies"],
+    a: 1,
+    exp: "<strong>Rekognition Custom Labels</strong> lets you train a custom vision model using your own images (e.g., detect specific product defects, custom logos). You just provide labeled images; AWS handles the training."
+  },
+  {
+    q: "Which principle of Responsible AI refers to the ability to understand why a model made a specific prediction?",
+    opts: ["Fairness", "Privacy", "Explainability", "Robustness"],
+    a: 2,
+    exp: "<strong>Explainability</strong> means being able to explain why a model reached a particular decision. SageMaker Clarify uses SHAP (SHapley Additive exPlanations) values to show which features most influenced each prediction."
+  },
+  {
+    q: "A model's input data distribution in production starts to differ significantly from what it was trained on. What is this phenomenon called?",
+    opts: ["Overfitting", "Data drift (or dataset shift)", "Hallucination", "Transfer learning failure"],
+    a: 1,
+    exp: "<strong>Data drift</strong> (or dataset shift) occurs when the statistical properties of production data change from training data, causing model performance to degrade. SageMaker Model Monitor continuously detects this in production endpoints."
+  },
+  {
+    q: "Which fine-tuning approach in Amazon Bedrock requires providing unlabeled domain-specific text to adapt a model's language understanding to a new field?",
+    opts: ["Supervised fine-tuning", "Continued pre-training", "RLHF fine-tuning", "LoRA fine-tuning"],
+    a: 1,
+    exp: "<strong>Continued pre-training</strong> in Bedrock allows you to provide unlabeled domain-specific text (e.g., legal documents, medical literature) so the model learns the vocabulary and context of your domain. Supervised fine-tuning uses labeled input-output pairs for specific tasks."
+  },
+  {
+    q: "Which AWS service is specifically designed to detect threats in your AWS environment using machine learning, analyzing CloudTrail logs, VPC Flow Logs, and DNS logs?",
+    opts: ["AWS Security Hub", "Amazon Inspector", "Amazon GuardDuty", "Amazon Macie"],
+    a: 2,
+    exp: "<strong>Amazon GuardDuty</strong> is a threat detection service that continuously monitors CloudTrail, VPC Flow Logs, and DNS logs. It uses ML to identify unusual behavior like cryptomining, compromised instances, and account takeover."
+  },
+  {
+    q: "Model Cards in SageMaker serve what primary purpose?",
+    opts: ["Store encrypted model weights securely", "Provide transparency documentation about a model's purpose, training data, performance, and limitations", "Accelerate model inference on edge devices", "Configure automatic model retraining pipelines"],
+    a: 1,
+    exp: "<strong>SageMaker Model Cards</strong> are transparency artifacts documenting a model's intended use, training data sources, evaluation metrics, ethical considerations, and limitations. They help communicate model behavior to stakeholders and auditors."
+  },
+  {
+    q: "When would you choose Amazon Bedrock fine-tuning OVER Retrieval-Augmented Generation (RAG)?",
+    opts: ["When you need the model to have up-to-date knowledge from dynamic data sources", "When you want to change the model's behavior, style, or task-specific skills permanently", "When you want cheaper per-query costs", "When you need citations for every response"],
+    a: 1,
+    exp: "Choose <strong>fine-tuning</strong> when you want to permanently change how the model responds — its style, format, tone, or task-specific skills. Choose RAG when you need the model to access current/dynamic factual data. RAG doesn't change model behavior; fine-tuning does."
+  },
+  {
+    q: "A company wants to ensure their SageMaker training jobs and endpoints never send data over the public internet. What is the recommended approach?",
+    opts: ["Enable server-side encryption", "Deploy SageMaker in a VPC with VPC interface endpoints (PrivateLink)", "Use IAM policies to restrict access", "Enable CloudTrail logging"],
+    a: 1,
+    exp: "Deploy SageMaker within a <strong>VPC</strong> and use <strong>VPC interface endpoints (AWS PrivateLink)</strong> to access SageMaker APIs privately. This ensures all traffic between your VPC and SageMaker stays within the AWS network and never traverses the public internet."
+  },
+  {
+    q: "Which SageMaker feature automates the entire ML pipeline from data preparation through model training and evaluation to find the best model for tabular data?",
+    opts: ["SageMaker JumpStart", "SageMaker Autopilot", "SageMaker Pipelines", "SageMaker Canvas"],
+    a: 1,
+    exp: "<strong>SageMaker Autopilot</strong> is AWS's AutoML solution for tabular data. It automatically explores different algorithms and hyperparameters, trains multiple models, and selects the best one — and importantly, it <em>explains</em> what it did (transparent AutoML)."
+  },
+  {
+    q: "In prompt engineering, what technique involves providing examples of desired input-output behavior within the prompt itself before asking the actual question?",
+    opts: ["System prompting", "Chain-of-thought prompting", "Zero-shot prompting", "Few-shot prompting"],
+    a: 3,
+    exp: "<strong>Few-shot prompting</strong> includes multiple examples (input-output pairs) in the prompt to show the model the expected format or style. Zero-shot = no examples. One-shot = one example. Chain-of-thought = 'think step by step' for reasoning."
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let answered = 0;
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const area = document.getElementById('questionArea');
+  const prog = document.getElementById('quizProgress');
+  const fill = document.getElementById('progressFill');
+  const nextBtn = document.getElementById('nextBtn');
+
+  prog.textContent = `Question ${currentQ + 1} of ${questions.length}`;
+  fill.style.width = `${((currentQ + 1) / questions.length) * 100}%`;
+  nextBtn.disabled = true;
+
+  area.innerHTML = `
+    <div class="question-card">
+      <div class="question-num">Q${currentQ + 1} / ${questions.length}</div>
+      <div class="question-text">${q.q}</div>
+      ${q.opts.map((opt, i) => `
+        <button class="option-btn" onclick="selectOption(this, ${i})">${String.fromCharCode(65+i)}. ${opt}</button>
+      `).join('')}
+      <div class="explanation" id="exp">${q.exp}</div>
+    </div>
+  `;
+}
+
+function selectOption(btn, idx) {
+  const q = questions[currentQ];
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach(b => b.disabled = true);
+
+  if (idx === q.a) {
+    btn.classList.add('correct');
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    btns[q.a].classList.add('correct');
+  }
+
+  document.getElementById('exp').classList.add('show');
+  document.getElementById('nextBtn').disabled = false;
+  answered++;
+  updateScoreBadge();
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= questions.length) {
+    showFinalScore();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showFinalScore() {
+  const pct = Math.round((score / questions.length) * 100);
+  const emoji = pct === 100 ? '🏆' : pct >= 85 ? '🎯' : pct >= 70 ? '✅' : '📚';
+  document.getElementById('quizContainer').innerHTML = `
+    <div class="quiz-score">
+      <div style="font-size:64px;margin-bottom:12px">${emoji}</div>
+      <div class="score-num">${pct}%</div>
+      <div class="score-label">${score} / ${questions.length} correct</div>
+      ${pct < 100 ? '<p style="color:var(--text-muted);font-size:13px;margin-bottom:20px;">Review the sections where you missed questions, then try again.</p>' : '<p style="color:var(--success);font-size:14px;margin-bottom:20px;">Perfect score! You\'re ready for the exam. 🎉</p>'}
+      <button class="btn btn-primary" onclick="restartQuiz()">Retake Quiz</button>
+    </div>
+  `;
+}
+
+function restartQuiz() {
+  currentQ = 0;
+  score = 0;
+  answered = 0;
+  updateScoreBadge();
+  document.getElementById('quizContainer').innerHTML = `
+    <div class="quiz-progress" id="quizProgress"></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div id="questionArea"></div>
+    <div class="quiz-nav">
+      <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Next →</button>
+      <button class="btn btn-outline" onclick="restartQuiz()">Restart</button>
+    </div>
+  `;
+  renderQuestion();
+}
+
+function updateScoreBadge() {
+  document.getElementById('quizScoreBadge').textContent = `Quiz: ${score} / ${answered}`;
+}
+
+// Init quiz
+renderQuestion();
+</script>
+</body>
+</html>
